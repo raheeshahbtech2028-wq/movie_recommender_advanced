@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PopcornAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">PopcornAI</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="main-title">Movie Recommender</h1>
+        <form method="POST" class="search-form">
+            <input type="text" name="movie_name" placeholder="Search your favourite movie..." required>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    {% if query %}
+    <h2 class="recommendation-title">Recommendations for "{{ query }}"</h2>
+    <div class="cards">
+        {% for movie in recommendations %}
+        <div class="card">
+            <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" target="_blank">
+                <div class="card-background" style="background-image: url('{{ movie.poster }}');">
+                    <div class="card-overlay">
+                        <h3>{{ movie.title }}</h3>
+                        <p>{{ movie.cast }}</p>
+                        <p class="overview">{{ movie.overview }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</body>
+</html>

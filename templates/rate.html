@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rate Movies</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Rate Movies</h1>
+        <form action="{{ url_for('rate') }}" method="post">
+            <input type="text" name="movie_name" placeholder="Movie Name" required>
+            <input type="number" name="rating" min="1" max="10" placeholder="Rating (1-10)" required>
+            <button type="submit">Submit Rating</button>
+        </form>
+        <div class="links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a> | 
+            <a href="{{ url_for('index') }}">Home</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PopcornAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">🍿 PopcornAI</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<h1 class="main-title">Movie Recommender</h1>
+
+<form method="POST">
+    <div class="search-container">
+        <input type="text" name="movie_name" placeholder="Search your favourite movie...">
+        <button type="submit">Search</button>
+    </div>
+</form>
+
+{% if query %}
+<h2 class="recommendation-title">
+    Recommendations for "{{ query }}"
+</h2>
+
+<div class="cards">
+    {% for movie in recommendations %}
+    <div class="card">
+        <h3>{{ movie.title }}</h3>
+        <p>⭐ Cast: {{ movie.cast }}</p>
+        <p>{{ movie.overview }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>

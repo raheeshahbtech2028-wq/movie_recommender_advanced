@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }} - Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">PopcornAI</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="detail-hero" style="background-image: url('{{ poster }}');">
+        <div class="detail-content">
+            <h1>{{ movie.title }}</h1>
+            <p class="rating">⭐ Rating: {{ movie.rating }}</p>
+            <p class="genres"><strong>Genres:</strong> {{ movie.genres }}</p>
+            <p class="overview">{{ movie.overview }}</p>
+        </div>
+    </section>
+</body>
+</html>
